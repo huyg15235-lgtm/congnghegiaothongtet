@@ -3,69 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Công nghệ trong mua sắm & giao thông – STEM Tết</title>
+<title>STEM Tết – Công nghệ trong mua sắm & giao thông | 10A7</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-html{
-  scroll-behavior:smooth;
+:root{
+  --neon:#00f7ff;
+  --gold:#ffcc00;
+  --bg:#050b16;
 }
 
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
 body{
-  margin:0;
-  font-family:'Be Vietnam Pro', sans-serif;
+  font-family:'Inter',sans-serif;
+  background:radial-gradient(circle at top,#0b1c33,#050b16 65%);
+  color:#e8f6ff;
+  overflow-x:hidden;
+}
+
+/* ===== SCAN LINE EFFECT ===== */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
   background:
-    linear-gradient(rgba(255,255,255,0.95),rgba(255,255,255,0.95)),
-    url("https://images.unsplash.com/photo-1549692520-acc6669e2f0c");
-  background-size:cover;
-  background-attachment:fixed;
-  color:#222;
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.03) 0px,
+      rgba(255,255,255,0.03) 1px,
+      transparent 3px,
+      transparent 6px
+    );
+  pointer-events:none;
+  z-index:999;
+  animation:scan 6s linear infinite;
+}
+
+@keyframes scan{
+  0%{transform:translateY(-100%)}
+  100%{transform:translateY(100%)}
 }
 
 /* ===== HEADER ===== */
 header{
-  background:linear-gradient(45deg,#c40000,#ffcc00);
-  color:white;
-  padding:30px 15px;
-  text-align:center;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:25px;
+  background:rgba(5,11,22,.9);
+  border-bottom:1px solid rgba(0,247,255,.3);
+  box-shadow:0 0 30px rgba(0,247,255,.2);
 }
 
-header h1{
-  font-size:26px;
-  margin-bottom:10px;
+.logo{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  border:2px solid var(--neon);
+  box-shadow:0 0 25px rgba(0,247,255,.8);
+  object-fit:cover;
 }
 
-header p{
-  font-size:15px;
-  opacity:.95;
+.header-text h1{
+  font-family:'Orbitron',sans-serif;
+  color:var(--neon);
+  font-size:22px;
+  text-shadow:0 0 15px rgba(0,247,255,.8);
 }
 
-.date{
-  margin-top:8px;
+.header-text p{
   font-size:14px;
   opacity:.9;
 }
 
+.date{
+  margin-top:6px;
+  font-size:13px;
+  color:var(--gold);
+}
+
 /* ===== SECTION ===== */
 section{
-  max-width:1000px;
+  max-width:1100px;
   margin:40px auto;
-  padding:25px;
+  padding:20px;
 }
 
 .card{
-  background:white;
-  border-radius:18px;
+  position:relative;
+  background:linear-gradient(145deg,rgba(10,30,60,.95),rgba(5,15,30,.95));
+  border:1px solid rgba(0,247,255,.35);
+  border-radius:20px;
   padding:30px;
-  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  margin-bottom:35px;
+  box-shadow:
+    0 0 25px rgba(0,247,255,.2),
+    inset 0 0 20px rgba(0,247,255,.08);
 }
 
-/* ===== TEXT ===== */
+/* GLOW BORDER */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:22px;
+  background:linear-gradient(120deg,transparent,rgba(0,247,255,.6),transparent);
+  opacity:.6;
+  pointer-events:none;
+}
+
 .card h2{
-  color:#c40000;
-  font-size:24px;
+  font-family:'Orbitron',sans-serif;
+  color:var(--gold);
   margin-bottom:15px;
+  text-shadow:0 0 10px rgba(255,204,0,.6);
 }
 
 .card p{
@@ -73,7 +129,6 @@ section{
   font-size:16px;
 }
 
-/* ===== LIST ===== */
 ul{
   margin-top:15px;
   padding-left:20px;
@@ -88,7 +143,8 @@ ul li{
   margin-top:25px;
   border-radius:15px;
   overflow:hidden;
-  border:2px solid #ffcc00;
+  border:1px solid var(--neon);
+  box-shadow:0 0 25px rgba(0,247,255,.4);
 }
 
 iframe{
@@ -97,17 +153,46 @@ iframe{
   border:none;
 }
 
+/* ===== BACK HOME ===== */
+.back-home{
+  text-align:center;
+  margin:40px 0;
+}
+
+.back-home a{
+  display:inline-block;
+  padding:14px 34px;
+  font-family:'Orbitron',sans-serif;
+  color:var(--neon);
+  border:2px solid var(--neon);
+  border-radius:30px;
+  text-decoration:none;
+  letter-spacing:1px;
+  background:rgba(0,247,255,.05);
+  box-shadow:0 0 20px rgba(0,247,255,.5);
+  transition:.3s;
+}
+
+.back-home a:hover{
+  background:var(--neon);
+  color:#050b16;
+  box-shadow:0 0 35px rgba(0,247,255,.9);
+  transform:translateY(-2px);
+}
+
 /* ===== FOOTER ===== */
 footer{
   text-align:center;
   padding:20px;
   font-size:14px;
-  color:#555;
+  opacity:.8;
+  border-top:1px solid rgba(0,247,255,.25);
 }
 
-@media(max-width:600px){
-  header h1{font-size:22px}
-  .card h2{font-size:20px}
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  header{flex-direction:column;text-align:center}
+  .logo{width:70px;height:70px}
 }
 </style>
 </head>
@@ -115,56 +200,60 @@ footer{
 <body>
 
 <header>
-  <h1>📱 Công nghệ trong mua sắm & giao thông</h1>
-  <p>Ứng dụng STEM – Chuyển đổi số trong dịp Tết</p>
-  <div class="date" id="today"></div>
+  <!-- THAY LOGO 10A7 TẠI ĐÂY -->
+  <img src="logo-10a7.png" class="logo" alt="Logo 10A7">
+
+  <div class="header-text">
+    <h1>STEM TẾT – CHUYỂN ĐỔI SỐ</h1>
+    <p>Lớp 10A7 – Trường THPT Bình Gia</p>
+    <div class="date" id="today"></div>
+  </div>
 </header>
 
 <section>
   <div class="card">
     <h2>🛒 Công nghệ trong mua sắm</h2>
     <p>
-      Các nền tảng mua sắm trực tuyến và thanh toán không tiền mặt đã trở thành
-      xu hướng phổ biến trong dịp Tết. Nhờ ứng dụng công nghệ số, người dùng có thể
-      đặt hàng nhanh chóng, so sánh giá cả, thanh toán tiện lợi và tiết kiệm thời gian.
+      Các nền tảng mua sắm trực tuyến và thanh toán không tiền mặt giúp tiết kiệm thời gian,
+      giảm áp lực mua sắm dịp Tết và thể hiện rõ vai trò của chuyển đổi số trong đời sống.
     </p>
     <ul>
-      <li>📦 Mua sắm online trên các sàn thương mại điện tử</li>
-      <li>💳 Thanh toán không tiền mặt (QR, ví điện tử, ngân hàng số)</li>
-      <li>⏱️ Giảm thời gian chờ đợi, hạn chế chen chúc ngày Tết</li>
+      <li>📦 Thương mại điện tử</li>
+      <li>💳 Thanh toán QR – ví điện tử</li>
+      <li>⚡ Nhanh chóng – tiện lợi – an toàn</li>
     </ul>
   </div>
-</section>
 
-<section>
   <div class="card">
     <h2>🚦 Công nghệ trong giao thông</h2>
     <p>
-      Ứng dụng bản đồ số và công nghệ định vị giúp người dân di chuyển an toàn,
-      hạn chế ùn tắc và chủ động lựa chọn lộ trình phù hợp trong dịp Tết.
+      Bản đồ số và định vị thông minh giúp người dân di chuyển an toàn,
+      tránh ùn tắc và lựa chọn lộ trình phù hợp trong những ngày cao điểm Tết.
     </p>
     <ul>
-      <li>🗺️ Bản đồ số, GPS hỗ trợ chỉ đường chính xác</li>
-      <li>🚗 Tránh kẹt xe, tai nạn và tuyến đường nguy hiểm</li>
-      <li>📱 Cập nhật tình hình giao thông theo thời gian thực</li>
+      <li>🗺️ Google Maps – GPS</li>
+      <li>🚗 Cập nhật giao thông thời gian thực</li>
+      <li>📱 Di chuyển thông minh</li>
     </ul>
 
     <div class="map">
-      <iframe 
-        src="https://www.google.com/maps?q=B%C3%ACnh%20Gia%2C%20L%E1%BA%A1ng%20S%C6%A1n&output=embed">
-      </iframe>
+      <iframe src="https://www.google.com/maps?q=B%C3%ACnh%20Gia%2C%20L%E1%BA%A1ng%20S%C6%A1n&output=embed"></iframe>
     </div>
   </div>
 </section>
 
+<div class="back-home">
+  <a href="https://huyg15235-lgtm.github.io/tet10a7/#">⬅ QUAY LẠI TRANG CHÍNH</a>
+</div>
+
 <footer>
-  © STEM Tết – Chuyển đổi số | Lớp 10A7 – THPT Bình Gia
+  © STEM Tết – Chuyển đổi số | 10A7 – THPT Bình Gia
 </footer>
 
 <script>
-const today = new Date();
-document.getElementById("today").innerText =
-  "📅 Ngày " + today.getDate() + " tháng " + (today.getMonth()+1) + " năm " + today.getFullYear();
+const d=new Date();
+document.getElementById("today").innerText=
+"📅 "+d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();
 </script>
 
 </body>
