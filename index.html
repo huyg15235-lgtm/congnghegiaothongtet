@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Công nghệ trong mua sắm & giao thông – STEM Tết</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:'Be Vietnam Pro', sans-serif;
+  background:
+    linear-gradient(rgba(255,255,255,0.95),rgba(255,255,255,0.95)),
+    url("https://images.unsplash.com/photo-1549692520-acc6669e2f0c");
+  background-size:cover;
+  background-attachment:fixed;
+  color:#222;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:linear-gradient(45deg,#c40000,#ffcc00);
+  color:white;
+  padding:30px 15px;
+  text-align:center;
+}
+
+header h1{
+  font-size:26px;
+  margin-bottom:10px;
+}
+
+header p{
+  font-size:15px;
+  opacity:.95;
+}
+
+.date{
+  margin-top:8px;
+  font-size:14px;
+  opacity:.9;
+}
+
+/* ===== SECTION ===== */
+section{
+  max-width:1000px;
+  margin:40px auto;
+  padding:25px;
+}
+
+.card{
+  background:white;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ===== TEXT ===== */
+.card h2{
+  color:#c40000;
+  font-size:24px;
+  margin-bottom:15px;
+}
+
+.card p{
+  line-height:1.8;
+  font-size:16px;
+}
+
+/* ===== LIST ===== */
+ul{
+  margin-top:15px;
+  padding-left:20px;
+}
+
+ul li{
+  margin-bottom:10px;
+}
+
+/* ===== MAP ===== */
+.map{
+  margin-top:25px;
+  border-radius:15px;
+  overflow:hidden;
+  border:2px solid #ffcc00;
+}
+
+iframe{
+  width:100%;
+  height:350px;
+  border:none;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+  color:#555;
+}
+
+@media(max-width:600px){
+  header h1{font-size:22px}
+  .card h2{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📱 Công nghệ trong mua sắm & giao thông</h1>
+  <p>Ứng dụng STEM – Chuyển đổi số trong dịp Tết</p>
+  <div class="date" id="today"></div>
+</header>
+
+<section>
+  <div class="card">
+    <h2>🛒 Công nghệ trong mua sắm</h2>
+    <p>
+      Các nền tảng mua sắm trực tuyến và thanh toán không tiền mặt đã trở thành
+      xu hướng phổ biến trong dịp Tết. Nhờ ứng dụng công nghệ số, người dùng có thể
+      đặt hàng nhanh chóng, so sánh giá cả, thanh toán tiện lợi và tiết kiệm thời gian.
+    </p>
+    <ul>
+      <li>📦 Mua sắm online trên các sàn thương mại điện tử</li>
+      <li>💳 Thanh toán không tiền mặt (QR, ví điện tử, ngân hàng số)</li>
+      <li>⏱️ Giảm thời gian chờ đợi, hạn chế chen chúc ngày Tết</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>🚦 Công nghệ trong giao thông</h2>
+    <p>
+      Ứng dụng bản đồ số và công nghệ định vị giúp người dân di chuyển an toàn,
+      hạn chế ùn tắc và chủ động lựa chọn lộ trình phù hợp trong dịp Tết.
+    </p>
+    <ul>
+      <li>🗺️ Bản đồ số, GPS hỗ trợ chỉ đường chính xác</li>
+      <li>🚗 Tránh kẹt xe, tai nạn và tuyến đường nguy hiểm</li>
+      <li>📱 Cập nhật tình hình giao thông theo thời gian thực</li>
+    </ul>
+
+    <div class="map">
+      <iframe 
+        src="https://www.google.com/maps?q=B%C3%ACnh%20Gia%2C%20L%E1%BA%A1ng%20S%C6%A1n&output=embed">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © STEM Tết – Chuyển đổi số | Lớp 10A7 – THPT Bình Gia
+</footer>
+
+<script>
+const today = new Date();
+document.getElementById("today").innerText =
+  "📅 Ngày " + today.getDate() + " tháng " + (today.getMonth()+1) + " năm " + today.getFullYear();
+</script>
+
+</body>
+</html>
